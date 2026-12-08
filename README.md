@@ -154,3 +154,4 @@ to the discounted subtotal.
 
 Administrators can edit each product's offer percentage and offer text in the Products
 section of the admin dashboard. Offer percentages should be between 0 and 90.
+# sweet-cravings-bakery-optimized
