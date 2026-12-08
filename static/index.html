@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Cravings Bakery</title>
+<style>
+:root{--bg:#fdf6ec;--card:#fff;--brown:#4a2c1a;--caramel:#c88a4a;--pink:#f8d9d6;--line:#ead9c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#3b2416;font-family:Georgia,serif;line-height:1.5}
+h1,h2,h3{color:var(--brown);margin:.2rem 0}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;flex-wrap:wrap;gap:.5rem;z-index:5}
+nav a{margin-right:.8rem;color:inherit;text-decoration:none}section{max-width:1000px;margin:auto;padding:2rem 1rem}
+button{background:var(--caramel);color:#fff;border:0;border-radius:99px;padding:.5rem 1rem;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--brown);border:1px solid var(--line)}
+.hero{background:var(--pink);text-align:center;padding:3rem 1rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.3rem}
+.ph{height:130px;border-radius:10px;background:var(--pink) center/cover;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto}.price{color:var(--caramel);font-weight:bold}.old-price{text-decoration:line-through;color:#9b8b7d;font-size:.88rem;margin-right:.35rem}.offer-tag{display:inline-block;background:#a83232;color:#fff;border-radius:99px;padding:.18rem .55rem;font-size:.75rem;font-weight:bold;width:max-content}.offer-copy{font-size:.82rem;color:#8a4b26;font-weight:bold}.deal-banner{background:#4a2c1a;color:#fff;border-radius:16px;padding:1rem;text-align:center;margin:1rem 0}.deal-banner b{color:#ffd99b}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}.tabs .on{background:var(--brown)}
+input,select,textarea{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;display:grid;gap:.6rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem}.msg{color:#a0522d;font-weight:bold}
+.steps{display:flex;gap:.3rem;flex-wrap:wrap}.steps span{padding:.15rem .6rem;border-radius:99px;background:var(--line);font-size:.8rem}.steps .on{background:var(--caramel);color:#fff}
+.sm{font-size:.85rem;opacity:.8}
+.tab{display:none}.tab.on{display:block}nav a.on{color:var(--caramel);font-weight:bold;border-bottom:2px solid var(--caramel)}.hero{max-width:none}
+#home{max-width:none;padding:0}
+.hh{background:radial-gradient(circle at 85% 15%,#f8d9d6 0,transparent 55%),radial-gradient(circle at 5% 95%,#f3dcb8 0,transparent 50%),var(--bg);padding:3.5rem 1rem 4.5rem}
+.hi{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:.75rem;color:var(--caramel);font-weight:bold}
+.hh h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.05;margin:.6rem 0 1rem}.hh h1 em{color:var(--caramel)}
+.hh p{max-width:420px;font-size:1.05rem}.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}.btns button{padding:.8rem 1.6rem}
+.orb{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:auto;border-radius:50%;background:linear-gradient(145deg,#4a2c1a,#7a4a2b);display:flex;align-items:center;justify-content:center;font-size:7rem;box-shadow:0 22px 50px rgba(74,44,26,.3)}
+.orb .f{position:absolute;font-size:2.2rem;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.badge{position:absolute;bottom:-.3rem;left:-.5rem;background:var(--caramel);color:#fff;border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;line-height:1.2;transform:rotate(-12deg);font-weight:bold;border:3px dashed #fff}
+.mq{background:var(--brown);color:var(--bg);overflow:hidden;white-space:nowrap;padding:.75rem 0;letter-spacing:.15em;text-transform:uppercase;font-size:.85rem}
+.mq div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.w{max-width:1000px;margin:auto;padding:2.5rem 1rem}.w>h2{text-align:center;font-size:2rem}.w>.sub{text-align:center;margin:0 0 1.5rem;opacity:.75}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.feat .card{text-align:center;padding:1.4rem}.feat .big{font-size:2.4rem}
+.cta{background:var(--pink);border-radius:26px;text-align:center;padding:2.5rem 1rem;margin:1rem 0 2rem}
+@media(max-width:700px){.hi{grid-template-columns:1fr;text-align:center}.hh p{margin:auto}.btns{justify-content:center}.orb{max-width:240px;font-size:5rem}}
+</style></head><body>
+<header><b style="font-size:1.3rem;color:var(--brown)">🥐 Sweet Cravings</b>
+<nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#cart">Cart (<span id="cnt">0</span>)</a><a href="#orders">My Orders</a><a href="#custom">Custom Cakes</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#account">Account</a></nav>
+<span id="who"></span></header>
+<section id="home" class="tab on">
+<div class="hh"><div class="hi"><div>
+<div class="eyebrow">Handcrafted · Baked daily</div>
+<h1>Freshly baked <em>happiness</em>, every single day.</h1>
+<p>Cakes, breads, pastries and more, made with quality ingredients and a lot of love. Order online and we will bake it fresh for you.</p>
+<div class="btns"><a href="#menu"><button>Shop Now</button></a><a href="#custom"><button class="g">Order a custom cake</button></a></div></div>
+<div class="orb">🎂<span class="f" style="top:4%;left:8%">🥐</span><span class="f" style="top:12%;right:2%;animation-delay:-1s">🍪</span><span class="f" style="bottom:6%;right:10%;animation-delay:-2s">🧁</span><span class="f" style="top:46%;left:-6%;animation-delay:-3s">🍞</span><div class="badge">20% OFF<br>SWEET20</div></div>
+</div></div>
+<div class="mq"><div><span>Fresh cakes ✦ Warm bread ✦ Buttery cookies ✦ Cream pastries ✦ Hot snacks ✦ Cold coffee ✦ Fresh cakes ✦ Warm bread ✦ Buttery cookies ✦ Cream pastries ✦ Hot snacks ✦ Cold coffee ✦ </span><span>Fresh cakes ✦ Warm bread ✦ Buttery cookies ✦ Cream pastries ✦ Hot snacks ✦ Cold coffee ✦ Fresh cakes ✦ Warm bread ✦ Buttery cookies ✦ Cream pastries ✦ Hot snacks ✦ Cold coffee ✦ </span></div></div>
+<div class="w"><h2>Today’s favourites</h2><p class="sub">Our most loved bakes, fresh from the oven</p><div class="grid" id="fav"></div></div>
+<div class="w" style="padding-top:0"><h2>Why Sweet Cravings?</h2><p class="sub">Small bakery, big on flavour</p>
+<div class="feat"><div class="card"><div class="big">🌾</div><h3>Quality ingredients</h3><span class="sm">Real butter, fresh cream and the finest flour.</span></div>
+<div class="card"><div class="big">🔥</div><h3>Baked every morning</h3><span class="sm">Nothing sits on the shelf. Always warm and fresh.</span></div>
+<div class="card"><div class="big">🛵</div><h3>Delivered with care</h3><span class="sm">Track your order from oven to doorstep.</span></div></div>
+<div class="cta"><h2>Planning a celebration?</h2><p>Tell us the flavour, size and design. We will bake your dream cake.</p><a href="#custom"><button>Book a custom cake</button></a></div></div>
+</section>
+
+<section id="account" class="tab"><h2>Account</h2><div class="box" id="authbox">
+<div class="two"><input id="an" placeholder="Name (for sign up)"><input id="ae" type="email" placeholder="Email"><input id="ap" type="password" placeholder="Password"></div>
+<div><button onclick="auth('login')">Log in</button> <button class="g" onclick="auth('register')">Sign up</button></div><span class="msg" id="am"></span></div></section>
+
+<section id="menu" class="tab"><h2>Our Products</h2><div class="deal-banner">🎉 <b>Sweet Deals!</b> Save up to 20% on selected bakery favourites. Use coupon <b>SWEET20</b> for an extra 20% off your discounted subtotal.</div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+
+<section id="cart" class="tab"><h2>Cart & Checkout</h2><div class="box"><div id="items"></div>
+<div class="two"><input id="coupon" placeholder="Coupon code"><textarea id="addr" rows="2" placeholder="Delivery address"></textarea>
+<select id="pay"><option value="cod">Pay on delivery</option><option value="online">Pay online (demo)</option></select></div>
+<b>Total: ₹<span id="total">0</span></b><div><button onclick="checkout()">Place order</button></div><span class="msg" id="cm"></span></div></section>
+
+<section id="orders" class="tab"><h2>My Orders & Tracking</h2><div id="olist" class="grid" style="grid-template-columns:1fr"></div></section>
+
+<section id="custom" class="tab"><h2>Custom Cake Booking</h2><div class="box"><div class="two">
+<select id="cf"><option>Chocolate</option><option>Vanilla</option><option>Black Forest</option><option>Red Velvet</option></select>
+<select id="cs"><option>500 g</option><option>1 kg</option><option>2 kg</option></select>
+<select id="cd"><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Kids theme</option></select>
+<input id="cdate" type="date"></div><input id="cmsg" placeholder="Message on cake"><div><button onclick="cake()">Book cake</button></div><span class="msg" id="cakem"></span></div></section>
+
+<section id="gallery" class="tab"><h2>Gallery</h2><div class="grid" id="gal"></div></section>
+
+<section id="reviews" class="tab"><h2>Customer Reviews</h2><div class="grid" id="rv"></div>
+<div class="box" style="margin-top:1rem"><div class="two"><select id="rr"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option></select><input id="rc" placeholder="Write a review (log in first)"></div><div><button onclick="review()">Post review</button></div></div></section>
+
+<section id="contact" class="tab"><h2>Contact</h2><p>12 Krishna Bakery Gubbi, Tumakuru · +91 7022336949 · krishna@sweetcravings.example · <a href="https://wa.me/7022336949">WhatsApp</a></p></section>
+
+<script>
+try{if(!localStorage.getItem("tk")&&!sessionStorage.getItem("guest"))location.replace("/login.html")}catch(e){}
+const $=s=>document.querySelector(s),STEPS=["Placed","Baking","Out for Delivery","Delivered"];
+let token=null,P=[],cart={},cat="All";
+async function api(p,o={}){const r=await fetch("/api"+p,{method:o.method||"GET",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Please check your input");return d}
+const sale=p=>+(p.price*(1-(p.offer_percent||0)/100)).toFixed(2);
+const priceHtml=p=>`<span class="old-price">₹${Number(p.price).toFixed(2)}</span><span class="price">₹${sale(p).toFixed(2)}</span>`;
+const offerHtml=p=>p.offer_percent>0?`<span class="offer-tag">${p.offer_percent}% OFF</span><span class="offer-copy">${p.offer_text||"Special offer"}</span>`:"";
+const ph=p=>`<div class="ph" style="${p.image?`background-image:url('${p.image}')`:''}">${p.image?'':p.emoji}</div>`;
+async function auth(kind){try{const d=await api("/"+kind,{method:"POST",body:{name:$("#an").value,email:$("#ae").value,password:$("#ap").value}});
+ token=d.token;try{localStorage.setItem("tk",token);localStorage.setItem("tn",d.user.name)}catch(e){}login(d.user);location.hash="#menu"}catch(e){$("#am").textContent=e.message}}
+function login(u){$("#who").innerHTML=`Hi, ${u.name} <button class="g" onclick="logout()">Log out</button>`;$("#authbox").innerHTML="<span class='msg'>You are logged in ✔</span>";loadOrders()}
+function logout(){try{localStorage.removeItem("tk");localStorage.removeItem("tn");sessionStorage.removeItem("guest")}catch(e){}location.href="/login.html"}
+async function loadProducts(){P=await api("/products");const cats=["All",...new Set(P.map(p=>p.category))];
+ $("#tabs").innerHTML=cats.map(c=>`<button class="${c===cat?'on':'g'}" onclick="cat='${c}';draw()">${c}</button>`).join("");draw();
+ $("#gal").innerHTML=P.map(p=>ph(p)).join("");
+ $("#fav").innerHTML=P.slice(0,4).map(p=>`<div class="card">${ph(p)}${offerHtml(p)}<h3>${p.name}</h3><div class="row"><span>${priceHtml(p)}</span><button onclick="add(${p.id})">Add to Cart</button></div></div>`).join("")}
+function draw(){loadTabs();$("#grid").innerHTML=P.filter(p=>cat==="All"||p.category===cat).map(p=>`<div class="card">${ph(p)}${offerHtml(p)}<h3>${p.name}</h3><span class="sm">${p.description}</span><div class="row"><span>${priceHtml(p)}</span>${p.stock>0?`<button onclick="add(${p.id})">Add to Cart</button>`:'<span class="sm">Sold out</span>'}</div></div>`).join("")}
+function loadTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.className=b.textContent===cat?"on":"g")}
+function add(id){cart[id]=(cart[id]||0)+1;drawCart()}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];drawCart()}
+function drawCart(){let t=0,n=0;$("#items").innerHTML=Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id),q=cart[id];t+=sale(p)*q;n+=q;
+ return `<div class="row"><span>${p.name}</span><span><button class="g" onclick="chg(${id},-1)">−</button> ${q} <button class="g" onclick="chg(${id},1)">+</button></span><span>₹${(sale(p)*q).toFixed(2)}</span></div>`}).join("")||"<span class='sm'>Cart is empty.</span>";
+ if($("#coupon").value.trim().toUpperCase()==="SWEET20")t*=.8;$("#total").textContent=t.toFixed(2);$("#cnt").textContent=n}
+$("#coupon").oninput=drawCart;
+async function checkout(){try{const o=await api("/orders",{method:"POST",body:{items:Object.entries(cart).map(([id,q])=>({product_id:+id,qty:q})),address:$("#addr").value||"-",payment_method:$("#pay").value,coupon:$("#coupon").value}});
+ cart={};drawCart();$("#cm").textContent=`Order #${o.id} placed! ${o.payment_status}.`;loadProducts();loadOrders();location.hash="#orders"}catch(e){$("#cm").textContent=e.message}}
+async function loadOrders(){try{const os=await api("/orders");$("#olist").innerHTML=os.map(o=>{const i=STEPS.indexOf(o.status);
+ return `<div class="card"><b>Order #${o.id} · ₹${o.total_amount} · ${o.payment_status}</b><span class="sm">${o.items.map(x=>x.quantity+"× "+x.name).join(", ")}</span>
+ ${o.status==="Cancelled"?"<span class='msg'>Cancelled</span>":`<div class="steps">${STEPS.map((s,k)=>`<span class="${k<=i?'on':''}">${s}</span>`).join("")}</div>`}</div>`}).join("")||"<span class='sm'>No orders yet.</span>"}catch(e){$("#olist").innerHTML="<span class='sm'>Log in to see your orders.</span>"}}
+async function cake(){try{await api("/custom-cakes",{method:"POST",body:{flavour:$("#cf").value,size:$("#cs").value,design:$("#cd").value,message:$("#cmsg").value,date:$("#cdate").value}});$("#cakem").textContent="Booking sent! We will contact you."}catch(e){$("#cakem").textContent=e.message}}
+async function loadReviews(){const r=await api("/reviews");$("#rv").innerHTML=r.map(x=>`<div class="card">${"⭐".repeat(x.rating)}<span>“${x.comment.replace(/</g,"&lt;")}”</span><span class="sm">– ${x.name.replace(/</g,"&lt;")}</span></div>`).join("")||"<span class='sm'>Be the first to review!</span>"}
+async function review(){try{await api("/reviews",{method:"POST",body:{rating:+$("#rr").value,comment:$("#rc").value}});$("#rc").value="";loadReviews()}catch(e){alert(e.message)}}
+function show(){const id=(location.hash||"#home").slice(1),t=document.getElementById(id),k=t&&t.classList.contains("tab")?id:"home";
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id===k));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+k));window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+(async()=>{try{token=localStorage.getItem("tk")}catch(e){}
+ await loadProducts();loadReviews();drawCart();
+ if(token){try{const os=await api("/orders");login({name:localStorage.getItem("tn")||"customer"});}catch(e){token=null}}else{loadOrders();$("#who").innerHTML='<a href="/login.html"><button>Log in</button></a>'}})();
+</script></body></html>

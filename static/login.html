@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Cravings · Log in</title>
+<style>
+:root{--bg:#fdf6ec;--brown:#4a2c1a;--caramel:#c88a4a;--pink:#f8d9d6;--line:#ead9c4}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#3b2416;background:var(--bg)}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+aside{position:relative;overflow:hidden;background:linear-gradient(160deg,#3a2012,#6b4026 60%,#8a5a35);color:#fdf6ec;display:flex;flex-direction:column;justify-content:center;padding:3rem}
+aside h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:.5rem 0 1rem;position:relative}aside h1 em{color:#f2b872}
+aside p{max-width:360px;opacity:.9;position:relative}.eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:.75rem;color:#f2b872;position:relative}
+.cake{position:absolute;right:-40px;bottom:-30px;font-size:11rem;opacity:.18;transform:rotate(-12deg)}
+.f{position:absolute;font-size:2.4rem;animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-16px) rotate(10deg)}}
+.dot{position:absolute;width:8px;height:20px;border-radius:6px;opacity:.7;animation:fl 6s ease-in-out infinite}
+main{display:flex;align-items:center;justify-content:center;padding:2rem;background:radial-gradient(circle at 90% 8%,var(--pink) 0,transparent 45%),var(--bg)}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:2rem;box-shadow:0 20px 50px rgba(74,44,26,.12)}
+.logo{font-size:1.4rem;font-weight:bold;color:var(--brown)}.sub{opacity:.7;margin:.2rem 0 1.2rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:99px;padding:4px;margin-bottom:1.2rem}
+.tabs button{border:0;background:none;padding:.6rem;border-radius:99px;font:inherit;cursor:pointer;color:var(--brown)}.tabs .on{background:var(--brown);color:#fff}
+.fld{position:relative;margin-bottom:.9rem}.fld input{width:100%;padding:1.05rem .9rem .4rem;border:1.5px solid var(--line);border-radius:14px;font:inherit;background:#fff;outline:none}
+.fld input:focus{border-color:var(--caramel)}.fld label{position:absolute;left:.9rem;top:.8rem;font-size:1rem;opacity:.6;pointer-events:none;transition:.15s}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label{top:.25rem;font-size:.7rem;color:var(--caramel);opacity:1}
+.eye{position:absolute;right:.7rem;top:.7rem;background:none;border:0;cursor:pointer;font-size:1.1rem}
+.go{width:100%;border:0;border-radius:99px;padding:.9rem;background:var(--caramel);color:#fff;font:inherit;font-size:1.05rem;cursor:pointer}.go:hover{background:#b3763a}.go:disabled{opacity:.6}
+.err{color:#b23a2a;min-height:1.3em;font-size:.9rem;margin:.2rem 0 .6rem}.guest{text-align:center;margin-top:1rem;font-size:.9rem}.guest a{color:var(--brown)}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}aside{padding:2rem 1.5rem;min-height:210px}aside p,.cake{display:none}}
+</style></head><body><div class="wrap">
+<aside id="as"><div class="eyebrow">Sweet Cravings Bakery</div><h1>Welcome back to <em>warm, fresh</em> happiness.</h1><p>Log in to order your favourite bakes, track your delivery and book custom cakes.</p>
+<span class="f" style="top:8%;right:14%">🥐</span><span class="f" style="top:38%;right:6%;animation-delay:-2s">🍪</span><span class="f" style="bottom:22%;left:10%;animation-delay:-3s">🧁</span><div class="cake">🎂</div></aside>
+<main><form class="card" id="f" novalidate>
+<div class="logo">🥐 Sweet Cravings</div><p class="sub" id="sub">Log in to your account</p>
+<div class="tabs"><button type="button" id="t1" class="on" onclick="setMode('login')">Log in</button><button type="button" id="t2" onclick="setMode('register')">Sign up</button></div>
+<div class="fld" id="nb" hidden><input id="n" placeholder=" " autocomplete="name"><label for="n">Full name</label></div>
+<div class="fld"><input id="e" type="email" placeholder=" " autocomplete="email"><label for="e">Email address</label></div>
+<div class="fld"><input id="p" type="password" placeholder=" " autocomplete="current-password"><label for="p">Password</label><button type="button" class="eye" onclick="const i=$('#p');i.type=i.type=='password'?'text':'password'">👁</button></div>
+<div class="err" id="err"></div><button class="go" id="go">Log in</button>
+<div class="guest">or <a href="/index.html" onclick="try{sessionStorage.setItem('guest','1')}catch(e){}">continue as guest</a></div>
+</form></main></div>
+<script>
+const $=s=>document.querySelector(s);let mode="login";
+for(let i=0;i<22;i++){const d=document.createElement("span");d.className="dot";d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;background:${["#f8d9d6","#f2b872","#fdf6ec"][i%3]};transform:rotate(${Math.random()*180}deg);animation-delay:-${Math.random()*6}s`;$("#as").appendChild(d)}
+function setMode(m){mode=m;$("#t1").className=m=="login"?"on":"";$("#t2").className=m=="register"?"on":"";$("#nb").hidden=m=="login";
+ $("#go").textContent=m=="login"?"Log in":"Create account";$("#sub").textContent=m=="login"?"Log in to your account":"Create your free account";$("#err").textContent=""}
+$("#f").onsubmit=async ev=>{ev.preventDefault();const err=$("#err"),b=$("#go");err.textContent="";
+ if(mode=="register"&&!$("#n").value.trim())return err.textContent="Please enter your name.";
+ if(!/^\S+@\S+\.\S+$/.test($("#e").value))return err.textContent="Please enter a valid email.";
+ if($("#p").value.length<6)return err.textContent="Password must be at least 6 characters.";
+ b.disabled=true;
+ try{const r=await fetch("/api/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#n").value.trim(),email:$("#e").value.trim(),password:$("#p").value})});
+  const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Please check your details.");
+  try{localStorage.setItem("tk",d.token);localStorage.setItem("tn",d.user.name);sessionStorage.removeItem("guest")}catch(e){}
+  location.href="/index.html#home"}catch(e){err.textContent=e.message}b.disabled=false};
+try{if(localStorage.getItem("tk"))location.replace("/index.html")}catch(e){}
+</script></body></html>

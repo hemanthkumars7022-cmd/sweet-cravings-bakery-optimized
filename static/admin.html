@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bakery Admin</title>
+<style>body{font-family:Georgia,serif;background:#fdf6ec;color:#3b2416;margin:0;padding:1rem;max-width:1000px;margin:auto}
+button{background:#c88a4a;color:#fff;border:0;border-radius:99px;padding:.4rem .9rem;cursor:pointer;font:inherit}input,select{padding:.4rem;border:1px solid #ead9c4;border-radius:8px;font:inherit}.offer{background:#fff4e8;border:1px solid #e7c9a7;border-radius:10px;padding:.5rem;margin:.35rem 0}
+.c{background:#fff;border:1px solid #ead9c4;border-radius:12px;padding:.8rem;margin:.5rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between}</style></head><body>
+<h1>🥐 Admin Dashboard</h1>
+<div id="lg"><input id="e" placeholder="Admin email"> <input id="p" type="password" placeholder="Password"> <button onclick="go()">Log in</button> <span id="m"></span></div>
+<div id="app" hidden><button onclick="orders()">Orders</button> <button onclick="prods()">Products & Stock</button> <button onclick="cakes()">Custom Cakes</button><div id="v"></div></div>
+<script>
+let T,$=s=>document.querySelector(s);const ST=["Placed","Baking","Out for Delivery","Delivered","Cancelled"];
+async function api(p,m="GET",b){const r=await fetch("/api"+p,{method:m,headers:{"Content-Type":"application/json",Authorization:"Bearer "+T},body:b?JSON.stringify(b):undefined});const d=await r.json();if(!r.ok)throw new Error(d.detail||"Error");return d}
+async function go(){try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#e").value,password:$("#p").value})});const d=await r.json();
+ if(!r.ok||!d.user.is_admin)throw 0;T=d.token;$("#lg").hidden=true;$("#app").hidden=false;orders()}catch(e){$("#m").textContent="Admin login failed"}}
+const sel=(cur,opts,fn)=>`<select onchange="${fn}(this.value)">${opts.map(o=>`<option ${o==cur?"selected":""}>${o}</option>`).join("")}</select>`;
+async function orders(){const o=await api("/admin/orders");$("#v").innerHTML="<h2>Orders</h2>"+o.map(x=>`<div class="c"><span><b>#${x.id}</b> ${x.customer} · ₹${x.total_amount} · ${x.payment_status}<br><small>${x.items.map(i=>i.quantity+"× "+i.name).join(", ")} — ${x.address}</small></span>${sel(x.status,ST,`st.bind(null,${x.id})`)}</div>`).join("")}
+async function st(id,v){await api("/admin/orders/"+id,"PUT",{status:v})}
+async function prods(){const p=await api("/products");window.PL=p;$("#v").innerHTML=`<h2>Products & Stock</h2><div class="c"><input id="nn" placeholder="Name"><input id="nc" placeholder="Category"><input id="np" type="number" placeholder="Price"><input id="ns" type="number" placeholder="Stock"><input id="no" type="number" min="0" max="90" placeholder="Offer %"><input id="not" placeholder="Offer text"><button onclick="newp()">Add product</button></div>`+
+ p.map((x,i)=>`<div class="c"><b>${x.emoji} ${x.name}</b><span>Price ₹<input id="pr${i}" type="number" value="${x.price}" style="width:80px"> Stock <input id="sk${i}" type="number" value="${x.stock}" style="width:70px"> Offer % <input id="of${i}" type="number" min="0" max="90" value="${x.offer_percent||0}" style="width:65px"> Offer text <input id="ot${i}" value="${x.offer_text||''}" style="width:140px"> Photo <input id="im${i}" type="file" accept="image/*" style="width:150px"> <button onclick="save(${i})">Save</button> <button onclick="del(${x.id})">Delete</button></span></div>`).join("")}
+async function save(i){const x=PL[i],f=$("#im"+i).files[0];let image=x.image;
+ if(f){const fd=new FormData();fd.append("file",f);const r=await fetch("/api/admin/upload",{method:"POST",headers:{Authorization:"Bearer "+T},body:fd});image=(await r.json()).url}
+ await api("/admin/products/"+x.id,"PUT",{...x,price:+$("#pr"+i).value,stock:+$("#sk"+i).value,offer_percent:+$("#of"+i).value,offer_text:$("#ot"+i).value,image});prods()}
+async function newp(){await api("/admin/products","POST",{name:$("#nn").value,category:$("#nc").value,price:+$("#np").value,stock:+$("#ns").value||0,offer_percent:+$("#no").value||0,offer_text:$("#not").value||""});prods()}
+async function del(id){if(confirm("Delete product?")){await api("/admin/products/"+id,"DELETE");prods()}}
+async function cakes(){const c=await api("/admin/custom-cakes");$("#v").innerHTML="<h2>Custom Cakes</h2>"+c.map(x=>`<div class="c"><span><b>${x.customer}</b>: ${x.details.flavour}, ${x.details.size}, ${x.details.design}, for ${x.details.date}<br><small>${x.details.message||""}</small></span>${sel(x.status,["New","Confirmed","Baking","Delivered","Declined"],`cs.bind(null,${x.id})`)}</div>`).join("")}
+async function cs(id,v){await api("/admin/custom-cakes/"+id,"PUT",{status:v})}
+</script></body></html>
